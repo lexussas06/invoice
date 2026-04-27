@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Create Invoice</h2>
+    <form method="post" class="form-grid">
+        <label>Saved Customer
+            <select id="customer_picker">
+                <option value="">-- Select existing customer (optional) --</option>
+                {% for c in customers %}
+                    <option
+                        value="{{ c['name'] }}"
+                        data-email="{{ c['email'] or '' }}"
+                        data-address="{{ c['address'] or '' }}"
+                    >
+                        {{ c["name"] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Customer Name
+            <input type="text" id="customer_name" name="customer_name" required>
+        </label>
+        <label>Customer Email
+            <input type="email" id="customer_email" name="customer_email">
+        </label>
+        <label>Customer Address
+            <textarea id="customer_address" name="customer_address" rows="3"></textarea>
+        </label>
+        <label>Invoice Type
+            <select name="invoice_type" id="invoice_type" required>
+                <option value="website">Websites</option>
+                <option value="design">Design</option>
+                <option value="supplier">Supplier</option>
+                <option value="printing">Printing</option>
+                <option value="custom">Custom</option>
+            </select>
+        </label>
+        <label id="custom_type_box" style="display:none;">Custom Type
+            <input type="text" name="custom_invoice_type" placeholder="Enter custom invoice type">
+        </label>
+        <label>Description
+            <textarea name="description" rows="4" placeholder="Optional invoice note"></textarea>
+        </label>
+        <div class="line-items">
+            <h3>Line Items</h3>
+            <div id="line_item_rows">
+                <div class="line-item-row">
+                    <input type="text" name="item_description[]" placeholder="Item description" required>
+                    <input type="number" step="0.01" min="0.01" name="item_quantity[]" placeholder="Qty" required>
+                    <input type="number" step="0.01" min="0" name="item_rate[]" placeholder="Rate (R)" required>
+                </div>
+            </div>
+            <button type="button" id="add_row_btn">Add Item</button>
+        </div>
+        <label>Tax Rate (%)
+            <input type="number" step="0.01" min="0" name="tax_rate" value="0">
+        </label>
+        <button type="submit">Create Invoice</button>
+    </form>
+</section>
+
+<script>
+    const picker = document.getElementById("customer_picker");
+    const nameInput = document.getElementById("customer_name");
+    const emailInput = document.getElementById("customer_email");
+    const addressInput = document.getElementById("customer_address");
+    const typeSelect = document.getElementById("invoice_type");
+    const customTypeBox = document.getElementById("custom_type_box");
+    const addRowBtn = document.getElementById("add_row_btn");
+    const lineItemRows = document.getElementById("line_item_rows");
+
+    picker?.addEventListener("change", function () {
+        const selected = picker.options[picker.selectedIndex];
+        nameInput.value = selected.value || "";
+        emailInput.value = selected.getAttribute("data-email") || "";
+        addressInput.value = selected.getAttribute("data-address") || "";
+    });
+
+    typeSelect?.addEventListener("change", function () {
+        customTypeBox.style.display = typeSelect.value === "custom" ? "block" : "none";
+    });
+
+    addRowBtn?.addEventListener("click", function () {
+        const row = document.createElement("div");
+        row.className = "line-item-row";
+        row.innerHTML = `
+            <input type="text" name="item_description[]" placeholder="Item description" required>
+            <input type="number" step="0.01" min="0.01" name="item_quantity[]" placeholder="Qty" required>
+            <input type="number" step="0.01" min="0" name="item_rate[]" placeholder="Rate (R)" required>
+        `;
+        lineItemRows.appendChild(row);
+    });
+</script>
+{% endblock %}

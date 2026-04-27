@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card invoice">
+    <div class="no-print action-row">
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <div class="invoice-header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Company Logo" class="logo" onerror="this.style.display='none'">
+        <div>
+            <h2>SasTech Innovations (Pty) Ltd</h2>
+            <p>Number: 0692621885</p>
+            <p>Email: SasTech66s@gmail.com</p>
+            <p>Address: 21 Stewardt street prieska 8940</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <p><strong>Invoice Number:</strong> {{ invoice["invoice_number"] }}</p>
+    <p><strong>Date:</strong> {{ invoice["created_at"] }}</p>
+    <p><strong>Invoice Type:</strong> {{ invoice["invoice_type"] }}</p>
+
+    <h3>Bill To</h3>
+    <p>{{ invoice["customer_name"] }}</p>
+    <p>{{ invoice["customer_email"] }}</p>
+    <p>{{ invoice["customer_address"] }}</p>
+
+    <h3>Items</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Line Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in invoice_items %}
+            <tr>
+                <td>{{ item["item_description"] }}</td>
+                <td>{{ "%.2f"|format(item["quantity"]) }}</td>
+                <td>R {{ "%.2f"|format(item["unit_rate"]) }}</td>
+                <td>R {{ "%.2f"|format(item["line_total"]) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if invoice["description"] %}
+    <h3>Description</h3>
+    <p>{{ invoice["description"] }}</p>
+    {% endif %}
+
+    <h3>Totals</h3>
+    <p><strong>Subtotal:</strong> R {{ "%.2f"|format(invoice["subtotal_amount"]) }}</p>
+    <p><strong>Tax ({{ "%.2f"|format(invoice["tax_rate"]) }}%):</strong> R {{ "%.2f"|format(invoice["tax_amount"]) }}</p>
+    <p class="amount"><strong>Amount Due:</strong> R {{ "%.2f"|format(invoice["total_amount"]) }}</p>
+
+    <h3>Banking Details</h3>
+    <p><strong>Please add the invoice number to the payment transfer.</strong></p>
+    <table>
+        <tr><td>Bank account name</td><td>Gold Business Account</td></tr>
+        <tr><td>Bank account number</td><td>63180849813</td></tr>
+        <tr><td>Bank name</td><td>FNB/RMB</td></tr>
+        <tr><td>Branch code</td><td>255355</td></tr>
+        <tr><td>SWIFT</td><td>FIRNZAJJ</td></tr>
+    </table>
+
+</section>
+{% endblock %}

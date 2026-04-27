@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+    <h2>Login</h2>
+    <p>Admin can register work computers and users from inside the app.</p>
+    <form method="post" class="form-grid">
+        <label>Username
+            <input type="text" name="username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Login</button>
+    </form>
+</section>
+{% endblock %}

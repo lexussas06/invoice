@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Register Work Computer User</h2>
+    <form method="post" class="form-grid">
+        <label>Login Username
+            <input type="text" name="username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <label>Computer Name
+            <input type="text" name="computer_name" required>
+        </label>
+        <label>Location
+            <input type="text" name="location" required>
+        </label>
+        <button type="submit">Register Computer User</button>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Registered Users / Computers</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Computer</th>
+                <th>Location</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+                <tr>
+                    <td>{{ u["username"] }}</td>
+                    <td>{% if u["is_admin"] %}Admin{% else %}User{% endif %}</td>
+                    <td>{{ u["computer_name"] }}</td>
+                    <td>{{ u["location"] }}</td>
+                    <td>{{ u["created_at"] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

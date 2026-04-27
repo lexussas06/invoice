@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Save Customer</h2>
+    <form method="post" class="form-grid">
+        <label>Name
+            <input type="text" name="name" required>
+        </label>
+        <label>Email
+            <input type="email" name="email">
+        </label>
+        <label>Phone
+            <input type="text" name="phone">
+        </label>
+        <label>Address
+            <textarea name="address" rows="3"></textarea>
+        </label>
+        <button type="submit">Save Customer</button>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Customer List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in customers %}
+                <tr>
+                    <td>{{ c["name"] }}</td>
+                    <td>{{ c["email"] }}</td>
+                    <td>{{ c["phone"] }}</td>
+                    <td>{{ c["address"] }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">No saved customers yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

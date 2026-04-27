@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Dashboard</h2>
+    <p>Total customers: <strong>{{ customers|length }}</strong> | Total invoices: <strong>{{ invoices|length }}</strong></p>
+</section>
+
+<section class="card">
+    <h3>Recent Invoices</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>User</th>
+                <th>Computer</th>
+                <th>Location</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inv in invoices %}
+                <tr>
+                    <td><a href="{{ url_for('view_invoice', invoice_number=inv['invoice_number']) }}">{{ inv["invoice_number"] }}</a></td>
+                    <td>{{ inv["customer_name"] }}</td>
+                    <td>{{ inv["invoice_type"] }}</td>
+                    <td>R {{ "%.2f"|format(inv["total_amount"]) }}</td>
+                    <td>{{ inv["created_by"] }}</td>
+                    <td>{{ inv["computer_name"] }}</td>
+                    <td>{{ inv["location"] }}</td>
+                    <td>{{ inv["created_at"] }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="8">No invoices yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SasTech Invoice Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <h1>SasTech Innovations (Pty) Ltd - Invoice Generator</h1>
+        {% if session.get("user_id") %}
+            <div class="userbox">
+                <span>{{ session.get("username") }} | {{ session.get("computer_name") }} | {{ session.get("location") }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <nav class="nav">
+        {% if session.get("user_id") %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('create_invoice') }}">New Invoice</a>
+            <a href="{{ url_for('customers') }}">Customers</a>
+            <a href="{{ url_for('export_invoices_csv') }}">Export Invoices CSV</a>
+            <a href="{{ url_for('export_customers_csv') }}">Export Customers CSV</a>
+            {% if session.get("is_admin") %}
+                <a href="{{ url_for('manage_workstations') }}">Work Computers</a>
+            {% endif %}
+        {% endif %}
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
